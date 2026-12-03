@@ -1,0 +1,55 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Блог — последние записи{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Личный блог</p>
+        <h1>Истории, мысли<br>и заметки</h1>
+        <p class="hero-lead">Небольшая коллекция постов о проектах, учёбе и новых открытиях.</p>
+    </div>
+</section>
+
+<section class="posts-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Все записи</p>
+            <h2>Последние посты</h2>
+        </div>
+        <span class="post-count">{{ posts|length }} {% if posts|length == 1 %}запись{% else %}записей{% endif %}</span>
+    </div>
+
+    {% if posts %}
+        <div class="post-grid">
+            {% for post in posts %}
+            <article class="post-card">
+                <div class="post-card-top">
+                    <div class="avatar">{{ post.author.username|first|upper }}</div>
+                    <span>{{ post.author.get_full_name|default:post.author.username }}</span>
+                </div>
+                <div class="post-card-body">
+                    {% if post.create_date %}
+                        <time datetime="{{ post.create_date|date:'c' }}">{{ post.create_date|date:"d E Y" }}</time>
+                    {% else %}
+                        <span class="draft-label">Черновик</span>
+                    {% endif %}
+                    <h3><a href="{% url 'blog:post_detail' pk=post.pk %}">{{ post.title }}</a></h3>
+                    <p>{{ post.text|truncatewords:24 }}</p>
+                </div>
+                <a class="read-more" href="{% url 'blog:post_detail' pk=post.pk %}">
+                    Читать дальше <span aria-hidden="true">→</span>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">✦</div>
+            <h2>Здесь пока тихо</h2>
+            <p>Создайте первый пост в админ-панели.</p>
+            <a class="primary-button" href="/admin/blog/post/add/">Написать пост</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

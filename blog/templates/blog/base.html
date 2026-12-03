@@ -1,0 +1,38 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Мой блог{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'blog/css/site.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{% url 'blog:post_list' %}" aria-label="На главную">
+                <span class="brand-mark">N</span>
+                <span>Notes</span>
+            </a>
+            <nav class="header-nav" aria-label="Главная навигация">
+                <a class="nav-link active" href="{% url 'blog:post_list' %}">Блог</a>
+                <a class="nav-link" href="/admin/">Админка</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© {% now "Y" %} Notes</span>
+            <span>Дневник идей и проектов</span>
+        </div>
+    </footer>
+</body>
+</html>

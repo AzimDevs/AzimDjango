@@ -1,0 +1,32 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ post.title }} — Мой блог{% endblock %}
+
+{% block content %}
+<article class="detail-page">
+    <header class="detail-header">
+        <a class="back-link" href="{% url 'blog:post_list' %}">← Ко всем постам</a>
+        {% if post.create_date %}
+            <time datetime="{{ post.create_date|date:'c' }}">{{ post.create_date|date:"d E Y" }}</time>
+        {% else %}
+            <span class="draft-label">Черновик</span>
+        {% endif %}
+        <h1>{{ post.title }}</h1>
+        <div class="author-line">
+            <div class="avatar">{{ post.author.username|first|upper }}</div>
+            <div>
+                <span class="author-label">Автор</span>
+                <strong>{{ post.author.get_full_name|default:post.author.username }}</strong>
+            </div>
+        </div>
+    </header>
+
+    <div class="detail-content">
+        {{ post.text|linebreaks }}
+    </div>
+
+    <div class="detail-footer">
+        <a class="back-button" href="{% url 'blog:post_list' %}">← Назад к постам</a>
+    </div>
+</article>
+{% endblock %}
